@@ -1,0 +1,94 @@
+{
+    "name": "rbx-maplefw-extension-vscode",
+    "displayName": "Roblox Maple Framework",
+    "description": "Automatically generates project.json files",
+    "version": "0.0.1",
+    "icon": "resources/icon.png",
+    "publisher": "nooneisback",
+    "repository": {"url": "https://github.com/nooneisback/rbx-maplefw-extension-vscode"},
+    "engines": {
+        "vscode": "^1.105.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "workspaceContains:*/**"
+    ],
+    "main": "./dist/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "rbx-maplefw-extension-vscode.createProject",
+                "title": "Create new Maple project"
+            },
+            {
+                "command": "rbx-maplefw-extension-vscode.repairProject",
+                "title": "Repair Maple project"
+            },
+            {
+                "command": "rbx-maplefw-extension-vscode.forceUpdate",
+                "title": "Force update Maple project"
+            },
+            {
+                "command": "maplefw-extension-vscode.regenerateSourcemap",
+                "title": "Runs rojo sourcemap and writes output to sourcemap.json"
+            }
+        ],
+        "configuration": {
+            "title": "Roblox Maple framework Extension",
+            "properties": {
+                "logLevel": {
+                    "type": "string",
+                    "enum": [
+                        "message",
+                        "warning",
+                        "error"
+                    ],
+                    "default": "warning",
+                    "description": "The logging level for the extension. Leave at warning or error if you don't want spam."
+                },
+                "logAntiSpamArraySize": {
+                    "type": "integer",
+                    "default": 10,
+                    "description": "Prevents the same log message from popping up multiple times. Increase this number only if you get a lot of spam."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "pnpm run package",
+        "compile": "pnpm run check-types && pnpm run lint && node esbuild.js",
+        "watch": "npm-run-all -p watch:*",
+        "watch:esbuild": "node esbuild.js --watch",
+        "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+        "package": "pnpm run check-types && pnpm run lint && node esbuild.js --production",
+        "vscepackage": "pnpm vsce package --no-dependencies",
+        "publish": "pnpm vsce publish --no-dependencies",
+        "compile-tests": "tsc -p . --outDir out",
+        "watch-tests": "tsc -p . -w --outDir out",
+        "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
+        "check-types": "tsc --noEmit",
+        "lint": "eslint src",
+        "test": "vscode-test"
+    },
+    "devDependencies": {
+        "@types/mocha": "^10.0.10",
+        "@types/node": "~22.18.10",
+        "@types/vscode": "^1.105.0",
+        "@typescript-eslint/eslint-plugin": "^8.46.1",
+        "@typescript-eslint/parser": "^8.46.1",
+        "@vscode/test-cli": "^0.0.11",
+        "@vscode/test-electron": "^2.5.2",
+        "esbuild": "^0.25.11",
+        "eslint": "^9.37.0",
+        "npm-run-all": "^4.1.5",
+        "typescript": "^5.9.3"
+    },
+    "dependencies": {
+        "@types/lua-json": "^1.0.3",
+        "json5": "^2.2.3",
+        "lua-json": "^1.0.1",
+        "typia": "^9.7.2"
+    }
+}

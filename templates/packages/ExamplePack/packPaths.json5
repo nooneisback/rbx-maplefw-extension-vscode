@@ -1,0 +1,5 @@
+{
+    "Scripts/Server": "ServerScriptService/ExamplePackServer",
+    "Scripts/Client": "ReplicatedFirst/ExamplePackClient",
+    "Scripts/Player": "StarterPlayer/StarterPlayerScripts/ExamplePackPlayer"
+}

@@ -1,0 +1,16 @@
+{
+    "dependencies": {
+        "OtherPack": {
+            "version": [">=1.0.0", "-2.0.0"], // compatible with all versions above and including 1.0.0, but excluding 2.0.0
+            "optional": true
+        }
+    },
+
+    "loadBefore": [],
+    "loadAfter": ["OtherPack"],
+    "loadPaths": {
+        "server": "ServerScriptService/ExamplePackServer",
+        "client": "ReplicatedFirst/ExamplePackClient",
+        "player": "StarterPlayer/StarterPlayerScripts/ExamplePackPlayer",
+    },
+}
